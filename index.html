@@ -83,7 +83,14 @@
     const url = document.getElementById("url").value.trim();
     const toast = document.getElementById("toast");
     let valid = false;
-    try { const u = new URL(url); valid = selected === "Kick" ? /(^|\\.)kick\\.com$/.test(u.hostname) : /(^|\\.)youtube\\.com$/.test(u.hostname) || u.hostname === "youtu.be"; } catch(e) {}
+    try { try {
+  const u = new URL(url);
+  const host = u.hostname.toLowerCase().replace(/^www\./, "");
+
+  valid = selected === "Kick"
+    ? host === "kick.com" || host.endsWith(".kick.com")
+    : host === "youtube.com" || host.endsWith(".youtube.com") || host === "youtu.be";
+} catch(e) {}
     toast.classList.add("show");
     toast.textContent = !url ? "Pega primero un enlace." : !valid ? `El enlace no parece ser de ${selected}. Revisa la dirección.` : "Enlace reconocido. El motor de análisis todavía debe conectarse; esta versión es el prototipo visual móvil.";
   });
